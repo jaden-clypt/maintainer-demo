@@ -17,5 +17,5 @@ class SubscriptionRequest(BaseModel):
 @router.post("/v1/subscriptions")
 def create_subscription(req: SubscriptionRequest):
     price = PLANS[req.plan]
-    discount = COUPONS[req.coupon_code] * price
+    discount = COUPONS.get(req.coupon_code, 0.0) * price
     return insert_subscription(req.plan, price - discount, req.coupon_code)
