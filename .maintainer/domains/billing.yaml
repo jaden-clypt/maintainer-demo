@@ -1,0 +1,4 @@
+name: billing
+description: Subscription and coupon handling
+paths: ["app/billing/**"]
+risk: critical

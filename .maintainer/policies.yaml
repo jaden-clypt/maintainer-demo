@@ -1,0 +1,8 @@
+version: 1
+default_action: draft_pr
+rules:
+  - name: critical-domains
+    match:
+      domains: [billing]
+    max_action: draft_pr
+    require_reproduction: true

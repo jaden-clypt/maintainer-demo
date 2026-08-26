@@ -1,0 +1,17 @@
+- id: billing.optional-coupon
+  kind: invariant
+  scope:
+    domains: [billing]
+    paths: ["app/billing/**"]
+  statement: Creating a subscription without a coupon must succeed at full price.
+  status: accepted
+  risk: high
+  created_at: 2026-08-25
+- id: billing.no-negative-price
+  kind: invariant
+  scope:
+    domains: [billing]
+  statement: A subscription price must never be negative.
+  status: accepted
+  risk: high
+  created_at: 2026-08-25
